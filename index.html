@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EggyHub - 基于蛋仔派对乐园地图创作的平台，提供创作交流、资源分享、教程等服务，助力创作优秀地图。">
+  <meta name="keywords" content="EggyHub,创作者平台,蛋仔派对,分享码">
+  <meta name="author" content="EggyHub">
+  <meta property="og:title" content="EggyHub - 蛋码hub">
+  <meta property="og:description" content="基于蛋仔派对乐园地图创作的平台，由个人爱好者开发">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eggyhub.top/">
+  <title>EggyHub - 蛋码Hub</title>
+  <style>
+    /* 全局样式重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* 基础样式 */
+    body {
+      min-height: 100vh;
+      position: relative;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 半透明背景图片 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://eggyhub.top/eggloading.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      opacity: 0.15;
+      z-index: -1;
+      filter: blur(2px);
+    }
+
+    /* 容器样式 */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 头部样式 */
+    header {
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #1890ff 0%, #faad14 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo-text {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #1890ff 40%, #faad14 60%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      font-size: 18px;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 主体内容样式 */
+    main {
+      padding: 40px 0 80px;
+    }
+
+    .hero-section {
+      text-align: center;
+      margin-bottom: 80px;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(24, 144, 255, 0.1);
+    }
+
+    .hero-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: #1890ff;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .hero-title span {
+      color: #faad14;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(24, 144, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #faad14 0%, #ff9a3c 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(250, 173, 20, 0.3);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(250, 173, 20, 0.4);
+    }
+
+    .features-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 35px 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(24, 144, 255, 0.15);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 25px;
+      background: linear-gradient(135deg, #e6f7ff 0%, #fff8e6 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1890ff;
+      font-size: 28px;
+    }
+
+    .feature-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .feature-desc {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 行动召唤区域 */
+    .cta-section {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(250, 173, 20, 0.1) 100%);
+      border-radius: 20px;
+      margin-bottom: 60px;
+    }
+
+    .cta-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1890ff;
+      margin-bottom: 20px;
+    }
+
+    .cta-desc {
+      font-size: 18px;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto 35px;
+    }
+
+    /* 页脚样式 */
+    footer {
+      padding: 40px 0 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px 20px 0 0;
+      text-align: center;
+      box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: #1890ff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: #faad14;
+      text-decoration: underline;
+    }
+
+    .copyright {
+      font-size: 14px;
+      color: #888;
+      margin-top: 20px;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .logo-text {
+        font-size: 26px;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-desc {
+        font-size: 16px;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        font-size: 16px;
+      }
+
+      .features-section {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-title {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text {
+        font-size: 24px;
+      }
+
+      .tagline {
+        font-size: 16px;
+      }
+
+      .hero-section {
+        padding: 40px 15px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .footer-links {
+        gap: 15px;
+      }
+    }
+
+    /* 动画效果 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-section, .feature-card, .cta-section {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.2s; opacity: 0; }
+    .feature-card:nth-child(2) { animation-delay: 0.4s; opacity: 0; }
+    .feature-card:nth-child(3) { animation-delay: 0.6s; opacity: 0; }
+  </style>
+  <!-- 引入Font Awesome图标库 -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- 头部区域 -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">E</div>
+        <h1 class="logo-text">EggyHub</h1>
+      </div>
+      <p class="tagline">来自《蛋仔派对》，个人爱好者运营，来加入蛋码做图的乐园吧！</p>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <main>
+    <div class="container">
+      <!-- 英雄区域 -->
+      <section class="hero-section">
+        <h2 class="hero-title">为蛋仔作者提供帮助，<span>成就更好玩的地图！</span></h2>
+        <p class="hero-desc">
+          EggyHub 是一个蛋码非官方社区网站，希望带给大家更好的交流，学习平台，实现自己的地图。
+          我们提供了分享码的分享与兑换服务，助力你轻松获得组件/蛋码/技能/文件资源！
+        </p>
+        <div class="btn-group">
+          <a href="https://eggyhub.top/login" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt"></i> 立即登录
+          </a>
+          <a href="https://eggyhub.top/register" class="btn btn-secondary">
+            <i class="fas fa-user-plus"></i> 前往注册
+          </a>
+        </div>
+      </section>
+
+      <!-- 特点展示区域 -->
+      <section class="features-section">
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <h3 class="feature-title">资源分享交流</h3>
+          <p class="feature-desc">可以分享分享码，共同进步，打造良好做图体验。超多分享品类可选！</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h3 class="feature-title">教程展示平台</h3>
+          <p class="feature-desc">提供教程展示空间，包括文章与视频，提升蛋码能力！</p>
+        </div>
+      </section>
+
+      <!-- 行动召唤区域 -->
+      <section class="cta-section">
+        <h3 class="cta-title">加入EggyHub</h3>
+        <p class="cta-desc">
+          已有数百名用户加入我们！不来看看吗？
+        </p>
+        <a href="https://eggyhub.top" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> 立即加入
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- 页脚区域 -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://eggyhub.top/info" class="footer-link">关于我们</a>
+        <a href="https://eggyhub.top/share" class="footer-link">分享码领取</a>
+        <a href="https://qm.qq.com/q/WoxByXfssg" class="footer-link">加入讨论</a>
+      </div>
+      <div class="copyright">
+        © 2025 EggyHub & Salicylic. 保留所有权利。<br>
+        © 2024 蛋仔派对. 部分网站图片素材来自蛋仔派对游戏。
+      </div>
+    </div>
+  </footer>
+
+  <!-- SEO优化脚本 -->
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 平滑滚动效果
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+
+      // 监控页面停留时间（SEO分析）
+      let startTime = new Date().getTime();
+      window.addEventListener('beforeunload', function() {
+        let stayTime = Math.floor((new Date().getTime() - startTime) / 1000);
+        // 可以发送到后端进行统计分析
+        console.log('页面停留时间：', stayTime, '秒');
+      });
+    });
+  </script>
+</body>
+</html>
